@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Lista de Productos</title>
+</head>
+
+<body>
+    <h1 th:text="${tituloProyecto}">Nombre Proyecto</h1>
+    <h2>Catálogo de Productos</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="prod : ${listaProductos}">
+                <td th:text="${prod.id}"></td>
+                <td th:text="${prod.nombre}"></td>
+                <td th:text="${prod.precio}"></td>
+                <td th:text="${prod.categoria}"></td>
+                <td><a th:href="@{/productos/detalle/{id}(id=${prod.id})}">Ver detalle</a></td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <a th:href="@{/productos/formulario}">Ir al Formulario</a>
+</body>
+
+</html>
